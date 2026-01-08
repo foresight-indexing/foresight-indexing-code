@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package prefixagent;
+
+message PrefixEntry {
+    uint64 prefix = 1;
+    int32 prefix_length = 2;
+    uint64 pointer = 3; // optional
+}
+
+message PrefixEntryUpdate {
+    enum Type {
+        SET = 0;
+        DEL = 1;
+    }
+
+    PrefixEntry prefix_entry = 1;
+    Type type = 2;
+}
+
+message UpdatePrefixEntriesRequest {
+    repeated PrefixEntryUpdate updates = 1;
+}
+
+message CommonResponse {
+    bool ok = 1;
+    string msg = 2;
+}
+
+service AgentService {
+    rpc UpdatePrefixEntries(UpdatePrefixEntriesRequest) returns (CommonResponse);
+}

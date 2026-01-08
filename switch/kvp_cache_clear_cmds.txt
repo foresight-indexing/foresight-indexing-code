@@ -1,0 +1,1 @@
+bfrt.kvp_cache_tcam.pipe.Ingress.kvp_cache.clear()
